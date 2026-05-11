@@ -6,7 +6,7 @@ import { AuthContext } from "../../contexts/AuthContext";
 
     const navigate = useNavigate();
 
-    const { usuario,handleLogout } = useContext(AuthContext);
+    const { handleLogout } = useContext(AuthContext);
 
     function logout() {
         handleLogout();
@@ -22,10 +22,12 @@ import { AuthContext } from "../../contexts/AuthContext";
         >
             <div className="container flex justify-between text-lg mx-8">
             <Link to="/home" className="text-2xl font-bold">Blog Pessoal</Link>
-            <p>Bem Vindo, {usuario.nome}</p>
 
             <div className="flex gap-4">
-                Postagens Temas Cadastrar tema Perfil
+                Postagens 
+                <Link to='/temas' className='hover:underline'>Temas</Link>
+                <Link to='/cadastrartema' className='hover:underline'>Cadastrar tema</Link>
+                Perfil
                 <Link to="" onClick={logout} className="hover:underline">
                 Sair
                 </Link>
