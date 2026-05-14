@@ -1,6 +1,7 @@
 import { createContext, useState, type ReactNode } from "react"
 import type UsuarioLogin from "../models/UsuarioLogin"
 import { login } from "../services/Service"
+import { toastAlerta } from "../utils/ToastAlerta"
 
 
 interface AuthContextProps{
@@ -35,9 +36,9 @@ export function AuthProvider({children}: AuthProviderProps){
         setIsLoading(true)
         try{
             await login('/usuarios/logar', usuarioLogin, setUsuario)
-            alert("O Usuário foi logado com sucesso!")
+            toastAlerta("Usuário foi autenticado com sucesso!", "sucesso")
         } catch(error){
-            alert("Dados do usuário inconsistentes! Verifique as informações do cadastro.")
+            toastAlerta("Os dados do Usuário estão inconsistentes!", "erro")
         }
         setIsLoading(false)
     }

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import type Usuario from "../../models/Usuario";
 import { cadastrarUsuario } from "../../services/Service";
 import { ClipLoader } from "react-spinners";
+import { toastAlerta } from "../../utils/ToastAlerta";
 
 function Cadastro() {
   const navigate = useNavigate();
@@ -49,11 +50,11 @@ function Cadastro() {
         await cadastrarUsuario(`/usuarios/cadastrar`, usuario, setUsuario);
         alert("Usuário cadastrado com sucesso!");
       } catch (error) {
-        alert("Erro ao cadastrar o usuário!");
+        toastAlerta('Erro ao cadastrar o usuário!', 'erro')
       }
     } else {
       alert(
-        "Dados do usuário inconsistentes! Verifique as informações do cadastro.",
+        toastAlerta('Dados do usuário inconsistentes! Verifique as informações do cadastro!', 'erro'),
       );
       setUsuario({ ...usuario, senha: "" });
       setConfirmarSenha("");
