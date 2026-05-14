@@ -5,6 +5,7 @@ import { AuthContext } from "../../../contexts/AuthContext";
 import { SyncLoader } from "react-spinners";
 import { buscar } from "../../../services/Service";
 import type Tema from "../../../models/Tema";
+import { toastAlerta } from "../../../utils/ToastAlerta";
 
 function ListaTemas() {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ function ListaTemas() {
 
   useEffect(() => {
     if (token === "") {
-      alert("Você precisa estar logado!");
+      toastAlerta('Você precisa estar logado!', 'info')
       navigate("/");
     }
   }, [token]);

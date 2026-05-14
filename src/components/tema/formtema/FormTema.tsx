@@ -4,6 +4,7 @@ import { useContext, useEffect, useState, type ChangeEvent, type FormEvent } fro
 import type Tema from "../../../models/Tema";
 import { atualizar, buscar, cadastrar } from "../../../services/Service";
 import { ClipLoader } from "react-spinners";
+import { toastAlerta } from "../../../utils/ToastAlerta";
 
 function FormTema() {
     const navigate = useNavigate();
@@ -31,7 +32,7 @@ function FormTema() {
 
     useEffect(() => {
         if (token === '') {
-            alert('Você precisa estar logado!')
+            toastAlerta('Você precisa estar logado!', 'info')
             navigate('/')
         }
     }, [token])
@@ -76,12 +77,12 @@ function FormTema() {
                 await cadastrar(`/temas`, tema, setTema, {
                     headers: { 'Authorization': token }
                 })
-                alert('O Tema foi cadastrado com sucesso!')
+                 toastAlerta('Tema cadastrado com sucesso!', 'sucesso')
             } catch (error: any) {
                 if (error.toString().includes('401')) {
                     handleLogout();
                 } else {
-                    alert('Erro ao cadastrar o tema.')
+                     toastAlerta('Erro ao cadastrar o tema!', 'erro')
                 }
 
             }
